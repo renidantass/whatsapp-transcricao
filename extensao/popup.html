@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="light dark" />
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    color-scheme: light dark;
+    --bg: #fff; --fg: #111; --muted: #54656f; --faint: #8696a0;
+    --panel: #f0f2f5; --border: #d1d7db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111b21; --fg: #e9edef; --muted: #aebac1; --faint: #8696a0;
+      --panel: #202c33; --border: #374045;
+    }
+  }
+  body { width: 300px; margin: 0; padding: 14px 14px 12px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+  .head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .head img { width: 22px; height: 22px; }
+  .head h1 { font-size: 14px; font-weight: 600; margin: 0; }
+  .head span { margin-left: auto; font-size: 11px; color: var(--faint); }
+  .status { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); background: var(--panel); border-radius: 8px; padding: 7px 10px; margin-bottom: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex-shrink: 0; }
+  .dot.ok { background: #00a884; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 7px 9px; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--fg); outline: none; }
+  input:focus, select:focus { border-color: #00a884; }
+  button { width: 100%; margin-top: 14px; padding: 8px; font-size: 13px; font-weight: 600; border: none; border-radius: 8px; background: #00a884; color: #fff; cursor: pointer; }
+  button:active { background: #008f71; }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-top: 12px; cursor: pointer; }
+  .check input { width: auto; accent-color: #00a884; }
+  .hint { margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--faint); }
+  code { font-size: 11px; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <img src="icons/icon48.png" alt="" />
+    <h1>Transcrever Áudios</h1>
+    <span id="ver"></span>
+  </div>
+
+  <div class="status"><span class="dot" id="dot"></span><span id="msg">Verificando servidor…</span></div>
+
+  <label for="server">Servidor local</label>
+  <input id="server" type="text" spellcheck="false" />
+
+  <label for="language">Idioma dos áudios</label>
+  <select id="language">
+    <option value="pt">Português</option>
+    <option value="en">Inglês</option>
+    <option value="es">Espanhol</option>
+    <option value="auto">Detectar automaticamente</option>
+  </select>
+
+  <label class="check"><input id="auto" type="checkbox" /> Transcrever automaticamente ao receber</label>
+
+  <button id="save">Salvar</button>
+
+  <button id="test" style="background:var(--panel);color:var(--fg);border:1px solid var(--border);">Testar com áudio de exemplo</button>
+  <div id="sample" class="hint" style="display:none;"></div>
+
+  <div class="hint">O servidor precisa estar rodando:<br /><code>uvicorn server:app --host 127.0.0.1 --port 8000</code></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Ambiente e caches locais
+.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+
+# Áudios de teste locais (o sample.ogg da extensão É versionado)
+teste-*.wav
+teste-*.aiff
+teste-*.ogg
+/tmp/
+
+# Build da extensão (gerável com zip)
+/dist/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
